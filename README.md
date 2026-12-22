@@ -13,15 +13,32 @@ RotaTL is a mobile-first tourism and public transport web app/PWA for Timor-Lest
 - Provide an authenticated admin page for managing Firestore data.
 - Build locally and deploy to Firebase Hosting.
 
+## Features
+
+- Starter data for 71 destinations, 31 routes, and 4 terminals, shown immediately and refreshed from Firestore when available.
+- Interface in English, Indonesian, and Portuguese.
+- Microlet guide, trip budget calculator, and emergency panel.
+- Admin page for editing data, verifying it, and reading visitor messages.
+- Installable PWA with an offline fallback page.
+
 ## Tech stack
 
 - React + Vite
 - Tailwind CSS
 - Leaflet + React Leaflet
+- Three.js
 - Firebase Firestore
 - Firebase Authentication
 - Firebase Hosting
 - Lucide React icons
+
+## Requirements
+
+- Node.js 20.19+ or 22.12+ (required by Vite 8)
+- npm
+- A Firebase project with Firestore and Email/Password Authentication
+
+All packages are listed in `package.json` and installed by `npm install`.
 
 ## Install
 
@@ -37,7 +54,7 @@ On Windows PowerShell, copy the env file with:
 Copy-Item .env.example .env
 ```
 
-Fill `.env` using the Firebase Web App config. Vite requires the `VITE_` prefix:
+Never commit `.env`; it is ignored by Git. Fill it using the Firebase Web App config. Vite requires the `VITE_` prefix:
 
 ```env
 VITE_FIREBASE_API_KEY=
@@ -55,10 +72,11 @@ VITE_FIREBASE_APP_ID=
 3. Enable Firestore Database.
 4. Enable Email/Password Authentication.
 5. Create an admin user in Firebase Authentication.
-6. Copy `.firebaserc.example` to `.firebaserc` and replace the project id.
-7. Deploy Firestore rules when ready.
+6. In Firestore, create a document in the `admins` collection whose document ID is that user's Auth UID.
+7. Copy `.firebaserc.example` to `.firebaserc` and replace the project id. Then link your hosting site: `npx firebase target:apply hosting rotatl your-site-id`.
+8. Deploy Firestore rules when ready.
 
-Firestore rules in `firestore.rules` allow public reads and authenticated writes for the MVP. For production, restrict writes to a real admin role or allowlist.
+Firestore rules in `firestore.rules` allow public reads of destinations, routes, and terminals. Only users listed in the `admins` collection can write them. Visitors can only create messages, and only admins can read them.
 
 ## Local commands
 
@@ -78,6 +96,17 @@ npm run preview
 
 The seed data writes sample destinations, routes, and terminals to Firestore. Route geometry, schedules, and fares are sample data and must be validated in the field before public release.
 
+## Field verification scripts
+
+Two optional scripts load field data into Firestore. They need `GOOGLE_APPLICATION_CREDENTIALS` to point to a Firebase service account JSON file. Keep that file outside this repository.
+
+```bash
+node scripts/import_csv_to_firestore.mjs FIELD_VERIFICATION_CHECKLIST.csv
+node scripts/sync_verification_to_destinations.mjs
+```
+
+The columns are explained in `FIELD_VERIFICATION_INSTRUCTIONS.md`.
+
 ## Deploy
 
 `firebase.json` is configured to deploy the Vite `dist` folder.
@@ -94,14 +123,17 @@ You can also run:
 npm run deploy
 ```
 
+Deploys are locked to one Firebase project. To use your own, change the project ID in the `deploy` script in `package.json` and in `scripts/assert-deploy-project.mjs`.
+
 ## Project structure
 
 ```text
 src/
   components/   Shared UI, map, cards, search, guide panel
+  hooks/        Shared React hooks
   data/         Sample destinations, routes, and terminals
-  lib/          Firebase initialization
-  pages/        Home, Map, Destinations, Routes, Admin
+  lib/          Firebase and service worker setup
+  pages/        Home, Map, Destinations, Routes, About, Privacy, Admin
   services/     Firestore reads, writes, and seed helpers
   utils/        Route matching and filtering helpers
 ```
@@ -135,5 +167,9 @@ Terminals use:
 
 - Routing is a simple MVP matcher using `connectedDestinationIds`.
 - If no route is connected, Guide Me There falls back to taxi/private car guidance.
-- PWA manifest is present, but icons are still empty and no custom service worker is implemented yet.
+- Offline support covers the app shell; map tiles and photos still need a connection.
 - Data is sample-first and needs field validation for route paths, fares, schedules, and stop locations.
+
+## Credits
+
+Data and photo sources are listed in `ATTRIBUTION.md`.
