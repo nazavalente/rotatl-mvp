@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /destinations/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /routes/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /terminals/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /messages/{messageId} {
+      allow create: if isValidTouristMessage();
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin() && isValidStatusUpdate();
+    }
+
+    // Admin allowlist: a document must exist at admins/{uid} for that uid to
+    // be treated as an admin. Create it manually in the Firebase console
+    // (Firestore > admins collection > document ID = the user's Auth UID)
+    // for each account that should have admin access.
+    match /admins/{uid} {
+      allow read, write: if false;
+    }
+
+    match /verification_audit/{document=**} {
+      allow read: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isValidStatusUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+        .hasOnly(['status', 'updatedAt']) &&
+        request.resource.data.status in ['new', 'in_review', 'resolved'];
+    }
+
+    // Keep these limits in sync with sendTouristMessage() in
+    // src/services/firestoreService.js. createdAt must be the server time
+    // (serverTimestamp()), so a client can't backdate or pin a message.
+    function isValidTouristMessage() {
+      return request.resource.data.keys().hasOnly(['name', 'email', 'message', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'email', 'message', 'status', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+[.][^@\\s]+$')
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+    }
+  }
+}

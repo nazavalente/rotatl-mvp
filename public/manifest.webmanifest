@@ -1,0 +1,17 @@
+{
+  "name": "RotaTL",
+  "short_name": "RotaTL",
+  "description": "Tourism and public transport map for Timor-Leste.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff7ed",
+  "theme_color": "#da0029",
+  "icons": [
+    {
+      "src": "/rotatl-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

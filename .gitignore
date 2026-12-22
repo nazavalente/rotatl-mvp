@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+.firebase
+
+# Secrets and local config: never commit these
+.env
+.env.*
+!.env.example
+.firebaserc
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Local tools and logs
+.claude/
+*.log
+.DS_Store
