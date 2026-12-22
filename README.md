@@ -172,4 +172,10 @@ Terminals use:
 
 ## Credits
 
-Data and photo sources are listed in `ATTRIBUTION.md`.
+Data and photo sources are listed in `ATTRIBUTION.md`. Dili microlet route paths are based on the [Totally Timor route map](https://totallytimor.com/dili-microlet-routes/).
+
+## License
+
+The source code is released under the [MIT License](LICENSE).
+
+The license does not cover third-party material. Map data, photos, and route data belong to their sources and keep their own terms. Check those terms before you reuse them.
