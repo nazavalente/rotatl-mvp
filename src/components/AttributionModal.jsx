@@ -1,5 +1,6 @@
 import { X, ShieldCheck, FileText, Globe, Code2 } from 'lucide-react';
 import { useModalA11y } from '../hooks/useModalA11y';
+import { sourceUrl as MICROLET_ROUTES_SOURCE_URL } from '../data/diliMicroletRoutes';
 
 export default function AttributionModal({ isOpen, onClose, t }) {
   const containerRef = useModalA11y(isOpen, onClose);
@@ -80,6 +81,22 @@ export default function AttributionModal({ isOpen, onClose, t }) {
               </p>
               <div className="rounded-xl bg-white p-2.5 border border-slate-200 text-xs font-mono text-slate-800">
                 {t('attributionFormatLabel')} © OpenStreetMap contributors
+              </div>
+            </div>
+
+            {/* Route data */}
+            <div className="rounded-2xl border border-slate-200 p-4 bg-slate-50/50 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-slate-900">{t('attributionRoutesTitle')}</span>
+                <span className="shrink-0 rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700">{t('attributionRoutesBadge')}</span>
+              </div>
+              <p className="text-xs text-slate-600">
+                {t('attributionRoutesText')}
+              </p>
+              <div className="rounded-xl bg-white p-2.5 border border-slate-200 text-xs font-mono text-slate-800">
+                {t('attributionRoutesSources')}{' '}
+                <a className="underline" href={MICROLET_ROUTES_SOURCE_URL} target="_blank" rel="noreferrer">Totally Timor</a>
+                {' · ADB 54334-001'}
               </div>
             </div>
 

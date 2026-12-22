@@ -1,4 +1,4 @@
-const sourceUrl = 'https://totallytimor.com/dili-microlet-routes/';
+export const sourceUrl = 'https://totallytimor.com/dili-microlet-routes/';
 const microletImageUrl =
   'https://commons.wikimedia.org/wiki/Special:FilePath/Microlet%2C%20public%20transport%20in%20East%20Timor.jpg?width=1200';
 const microletImageCredit = 'Photo: Khairil Yusof / Wikimedia Commons / CC BY 4.0';
