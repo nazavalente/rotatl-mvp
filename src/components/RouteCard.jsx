@@ -23,7 +23,7 @@ export default function RouteCard({ route, t }) {
             <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(135deg,rgba(255,255,255,.35)_25%,transparent_25%,transparent_50%,rgba(255,255,255,.35)_50%,rgba(255,255,255,.35)_75%,transparent_75%,transparent)] [background-size:22px_22px]" />
             <div className="relative flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-white/80">Dili microlet route</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-white/80">{t('diliMicroletRoute')}</p>
                 <p className="mt-1 text-3xl font-black leading-none">{microletNumber ? `No. ${microletNumber}` : 'Microlet'}</p>
               </div>
               <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-white/20 text-white ring-1 ring-white/35">

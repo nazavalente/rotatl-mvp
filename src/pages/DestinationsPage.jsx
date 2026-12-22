@@ -43,7 +43,7 @@ export default function DestinationsPage({ destinations, onGuide, t }) {
         </div>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="min-w-0 flex-1">
-            <SearchBox value={keyword} onChange={setKeyword} placeholder={t('destinationsSearch')} />
+            <SearchBox value={keyword} onChange={setKeyword} placeholder={t('destinationsSearch')} t={t} />
           </div>
           <select
             value={selectedCategory}
@@ -62,8 +62,8 @@ export default function DestinationsPage({ destinations, onGuide, t }) {
       {/* Municipality Filter Chips */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Filter by Municipality</span>
-          <span className="text-xs text-slate-400">{filteredDestinations.length} places found</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">{t('filterByMunicipality')}</span>
+          <span className="text-xs text-slate-400">{t('placesFound').replace('{count}', filteredDestinations.length)}</span>
         </div>
         <div className="flex flex-wrap gap-2 overflow-x-auto pb-1">
           {municipalities.map((m) => (
@@ -90,8 +90,8 @@ export default function DestinationsPage({ destinations, onGuide, t }) {
           ))
         ) : (
           <div className="col-span-full rounded-3xl border border-dashed border-slate-300 p-12 text-center text-slate-500">
-            <p className="text-base font-bold text-slate-700">No destinations match these filters.</p>
-            <p className="text-xs mt-1">Try resetting the municipality or keyword search.</p>
+            <p className="text-base font-bold text-slate-700">{t('noDestinationsMatch')}</p>
+            <p className="text-xs mt-1">{t('noDestinationsHint')}</p>
           </div>
         )}
       </section>

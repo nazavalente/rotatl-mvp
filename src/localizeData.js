@@ -1,3 +1,5 @@
+import { destinationDetailTranslations } from './data/destinationDetailTranslations.js';
+
 const destinationContent = {
   cristo_rei: {
     id: {
@@ -1238,9 +1240,27 @@ const routeTranslations = {
     'Daylight operation, no fixed timetable or stops': 'Beroperasi siang hari, tanpa jadwal atau pemberhentian tetap',
     'Public Dili microlet route map': 'Peta rute microlet publik Dili',
     'Public Transport Master Plan regional route': 'Rute regional dari Master Plan Transportasi Publik',
+    'Central Dili to Cristo Rei': 'Pusat Dili ke Cristo Rei',
+    'Dili Port to Atauro Island': 'Pelabuhan Dili ke Pulau Atauro',
+    'Dili Port to Oecusse / Pante Macassar': 'Pelabuhan Dili ke Oecusse / Pante Macassar',
+    'Becora Terminal to Baucau': 'Terminal Becora ke Baucau',
+    'Dili to Maubisse and Hato Builico': 'Dili ke Maubisse dan Hato Builico',
+    'Dili to Jaco Island via Tutuala and Valu': 'Dili ke Pulau Jaco via Tutuala dan Valu',
+    'Dili West Coast to Maubara and Balibo': 'Pesisir Barat Dili ke Maubara dan Balibo',
+    'Dare / mountain road': 'Dare / jalan pegunungan',
+    'Gleno road': 'Jalan Gleno',
+    'Tibar / west coast road': 'Tibar / jalan pesisir barat',
+    'Metinaro / east coast road': 'Metinaro / jalan pesisir timur',
+    'Cristo Rei is a short Dili trip. Walking steps are required near the statue.': 'Cristo Rei dekat dari pusat Dili. Anda perlu menaiki anak tangga di dekat patung.',
+    'Boats are weather dependent. No afternoon boats unless privately arranged according to operator guidance.': 'Kapal bergantung pada cuaca. Menurut panduan operator, tidak ada kapal sore kecuali diatur secara pribadi.',
+    'Oecusse is an exclave, so travel requires careful schedule and document checks. Public references describe ferry links from Dili, but current days and fares must be confirmed locally.': 'Oecusse adalah eksklave, jadi periksa jadwal dan dokumen perjalanan dengan teliti. Sumber publik menyebutkan adanya feri dari Dili, tetapi hari dan tarif terkini harus dikonfirmasi secara lokal.',
+    'Becora is commonly associated with eastern routes including Baucau, Viqueque, and Lospalos.': 'Becora umumnya dipakai untuk rute timur, termasuk Baucau, Viqueque, dan Lospalos.',
+    'Tourism Timor-Leste recommends a strong 4WD vehicle for the central mountain itinerary.': 'Tourism Timor-Leste menyarankan kendaraan 4WD yang tangguh untuk rute pegunungan tengah.',
+    'Official tourism guidance says the descent from Tutuala to Valu is steep and requires 4WD; Jaco is reached by small fishing boat.': 'Menurut panduan wisata resmi, jalan turun dari Tutuala ke Valu curam dan memerlukan 4WD; Jaco dicapai dengan perahu nelayan kecil.',
+    'Use this as planning guidance only. Confirm road condition and transport availability locally.': 'Gunakan ini hanya sebagai panduan perencanaan. Konfirmasi kondisi jalan dan ketersediaan transportasi secara lokal.',
     microletNote: 'Microlet punya rute bernomor, tetapi tidak punya pemberhentian tetap. Lambaikan tangan untuk naik dan ketuk koin di dalam untuk turun.',
     regionalNote: 'Ringkasan rute bus regional berdasarkan data perencanaan transportasi publik Timor-Leste. Konfirmasi titik berangkat, tarif, dan waktu terbaru di terminal sebelum bepergian.',
-    masterPlan: 'Master Plan mencatat {km} km dan sekitar {hours}.',
+    masterPlan: 'Master Plan mencatat {km} km dan sekitar {hours} jam.',
     jacoExtra: 'Pulau Jaco masih perlu lanjutan 4WD dan kapal dari Tutuala/Valu.',
   },
   pt: {
@@ -1284,9 +1304,27 @@ const routeTranslations = {
     'Daylight operation, no fixed timetable or stops': 'Operação durante o dia, sem horário ou paragens fixas',
     'Public Dili microlet route map': 'Mapa público das rotas de microlet de Díli',
     'Public Transport Master Plan regional route': 'Rota regional do Plano Diretor de Transporte Público',
+    'Central Dili to Cristo Rei': 'Centro de Díli ao Cristo Rei',
+    'Dili Port to Atauro Island': 'Porto de Díli à Ilha de Atauro',
+    'Dili Port to Oecusse / Pante Macassar': 'Porto de Díli a Oecusse / Pante Macassar',
+    'Becora Terminal to Baucau': 'Terminal de Becora a Baucau',
+    'Dili to Maubisse and Hato Builico': 'Díli a Maubisse e Hato Builico',
+    'Dili to Jaco Island via Tutuala and Valu': 'Díli à Ilha de Jaco via Tutuala e Valu',
+    'Dili West Coast to Maubara and Balibo': 'Costa Oeste de Díli a Maubara e Balibo',
+    'Dare / mountain road': 'Dare / estrada de montanha',
+    'Gleno road': 'Estrada de Gleno',
+    'Tibar / west coast road': 'Tibar / estrada da costa oeste',
+    'Metinaro / east coast road': 'Metinaro / estrada da costa leste',
+    'Cristo Rei is a short Dili trip. Walking steps are required near the statue.': 'O Cristo Rei é uma viagem curta a partir de Díli. É preciso subir degraus junto à estátua.',
+    'Boats are weather dependent. No afternoon boats unless privately arranged according to operator guidance.': 'Os barcos dependem do tempo. Segundo os operadores, não há barcos à tarde, exceto se combinados em privado.',
+    'Oecusse is an exclave, so travel requires careful schedule and document checks. Public references describe ferry links from Dili, but current days and fares must be confirmed locally.': 'Oecusse é um enclave, por isso a viagem exige verificar bem horários e documentos. Fontes públicas referem ligações de ferry a partir de Díli, mas os dias e as tarifas atuais têm de ser confirmados localmente.',
+    'Becora is commonly associated with eastern routes including Baucau, Viqueque, and Lospalos.': 'Becora está normalmente associado às rotas do leste, incluindo Baucau, Viqueque e Lospalos.',
+    'Tourism Timor-Leste recommends a strong 4WD vehicle for the central mountain itinerary.': 'A Tourism Timor-Leste recomenda um veículo 4x4 robusto para o itinerário das montanhas centrais.',
+    'Official tourism guidance says the descent from Tutuala to Valu is steep and requires 4WD; Jaco is reached by small fishing boat.': 'Segundo a orientação turística oficial, a descida de Tutuala a Valu é íngreme e exige 4x4; chega-se a Jaco num pequeno barco de pesca.',
+    'Use this as planning guidance only. Confirm road condition and transport availability locally.': 'Use isto apenas como orientação de planeamento. Confirme localmente o estado da estrada e a disponibilidade de transporte.',
     microletNote: 'Os microlets têm rotas numeradas, mas não têm paragens fixas. Acene para entrar e bata uma moeda no interior para sair.',
     regionalNote: 'Resumo de rota de autocarro regional baseado em dados de planeamento do transporte público de Timor-Leste. Confirme o ponto de partida, tarifa e horário no terminal antes de viajar.',
-    masterPlan: 'O Plano Diretor lista {km} km e cerca de {hours}.',
+    masterPlan: 'O Plano Diretor lista {km} km e cerca de {hours} horas.',
     jacoExtra: 'A Ilha de Jaco ainda exige continuação em 4x4 e barco a partir de Tutuala/Valu.',
   },
   tet: {
@@ -1332,7 +1370,7 @@ const routeTranslations = {
     'Public Transport Master Plan regional route': 'Rutu rejionál husi Master Plan Transporte Publiku',
     microletNote: 'Microlet iha rutu ho numeru, maibe la iha paradu fixu. Lambaik liman hodi sa\'e no baku moeda iha laran hodi sai.',
     regionalNote: 'Rezumu rutu bus rejionál bazeia ba dadus planeamentu transporte publiku Timor-Leste. Konfirma pontu sai, tarifa no horariu foun iha terminal antes de viajen.',
-    masterPlan: 'Master Plan rejista {km} km no besik {hours}.',
+    masterPlan: 'Master Plan rejista {km} km no besik oras {hours}.',
     jacoExtra: 'Ilha Jaco sei presiza kontinuasaun 4WD no barka husi Tutuala/Valu.',
   },
 };
@@ -1724,7 +1762,10 @@ export function localizeDestinations(destinations, language) {
   return destinations.map((destination) => {
     if (language === 'en') return destination;
 
-    const exact = destinationContent[destination.id]?.[language] || {};
+    const exact = {
+      ...destinationDetailTranslations[language]?.[destination.id],
+      ...destinationContent[destination.id]?.[language],
+    };
     const common = commonTranslations[language] || {};
     const defaultDiff = destinationContent.default[language]?.difficulty?.[destination.difficulty] || destination.difficulty;
     const category = exact.category || categoryTranslations[language]?.[destination.category] || destination.category;
@@ -1760,6 +1801,7 @@ export function localizeRoutes(routes, language) {
     schedule: labels[route.schedule] || route.schedule,
     status: labels[route.status] || route.status,
     notes: translateRouteNote(route.notes, language),
+    via: route.via?.map((place) => labels[place] || place),
   }));
 }
 
@@ -1774,16 +1816,20 @@ export function localizeTerminals(terminals, language) {
 
 function translateRouteName(name, language) {
   const colors = {
-    id: { Red: 'Merah', 'Dark Green': 'Hijau Tua', Green: 'Hijau', Blue: 'Biru', 'Light Pink': 'Pink Muda', Pink: 'Pink', 'Yellow Green': 'Hijau Kekuningan', Yellow: 'Kuning', Brown: 'Cokelat', Orange: 'Oranye', Grey: 'Abu-abu', Purple: 'Ungu', Black: 'Hitam' },
-    pt: { Red: 'Vermelho', 'Dark Green': 'Verde Escuro', Green: 'Verde', Blue: 'Azul', 'Light Pink': 'Rosa Claro', Pink: 'Rosa', 'Yellow Green': 'Verde Amarelado', Yellow: 'Amarelo', Brown: 'Castanho', Orange: 'Laranja', Grey: 'Cinzento', Purple: 'Roxo', Black: 'Preto' },
+    id: { Red: 'Merah', 'Dark Green': 'Hijau Tua', Green: 'Hijau', Blue: 'Biru', 'Dark Blue': 'Biru Tua', 'Bright Blue': 'Biru Cerah', White: 'Putih', 'Dark Pink': 'Pink Tua', 'Light Pink': 'Pink Muda', Pink: 'Pink', 'Yellow Green': 'Hijau Kekuningan', Yellow: 'Kuning', Brown: 'Cokelat', Orange: 'Oranye', Grey: 'Abu-abu', Purple: 'Ungu', Black: 'Hitam' },
+    pt: { Red: 'Vermelho', 'Dark Green': 'Verde Escuro', Green: 'Verde', Blue: 'Azul', 'Dark Blue': 'Azul Escuro', 'Bright Blue': 'Azul Vivo', White: 'Branco', 'Dark Pink': 'Rosa Escuro', 'Light Pink': 'Rosa Claro', Pink: 'Rosa', 'Yellow Green': 'Verde Amarelado', Yellow: 'Amarelo', Brown: 'Castanho', Orange: 'Laranja', Grey: 'Cinzento', Purple: 'Roxo', Black: 'Preto' },
     tet: { Red: 'Mean', 'Dark Green': 'Modok Nakukun', Green: 'Modok', Blue: 'Azul', 'Light Pink': 'Rosa Naroman', Pink: 'Rosa', 'Yellow Green': 'Modok-Kinur', Yellow: 'Kinur', Brown: 'Kafé', Orange: 'Laranja', Grey: 'Sinza', Purple: 'Roxu', Black: 'Metan' },
   };
 
-  let translated = name;
-  Object.entries(colors[language] || {}).forEach(([from, to]) => {
-    translated = translated.replace(new RegExp(`${from}$`), to);
-  });
-  return translated;
+  const label = routeTranslations[language]?.[name];
+  if (label) return label;
+
+  // Longest match first, so "Dark Blue" is not half-translated as "Dark" + "Blue".
+  const [from, to] =
+    Object.entries(colors[language] || {})
+      .sort(([a], [b]) => b.length - a.length)
+      .find(([color]) => String(name || '').endsWith(` ${color}`)) || [];
+  return from ? name.slice(0, -from.length) + to : name;
 }
 
 function translateRouteNote(note, language) {
@@ -1791,13 +1837,13 @@ function translateRouteNote(note, language) {
   if (!note) return note;
   if (note.startsWith('Microlets have regular numbered routes')) return labels.microletNote;
 
-  const match = note.match(/Master Plan lists ([\d.]+) km and about ([^.]+)\./);
+  const match = note.match(/Master Plan lists ([\d.]+) km and about ([\d.]+) hours?\./);
   if (note.startsWith('Regional bus route summary') && match) {
     const base = labels.regionalNote;
-    const distance = labels.masterPlan.replace('{km}', match[1]).replace('{hours}', match[2]);
+    const distance = labels.masterPlan.replace('{km}', match[1]).replace('{hours}', match[2].replace('.', ','));
     const extra = note.includes('Jaco Island still needs onward') ? ` ${labels.jacoExtra}` : '';
     return `${base} ${distance}${extra}`;
   }
 
-  return note;
+  return labels[note] || note;
 }

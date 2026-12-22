@@ -32,7 +32,7 @@ export default function HomePage({
       setTouristMessage({ name: '', email: '', message: '' });
       setMessageStatus(t(queued ? 'messageQueued' : 'messageSent'));
     } catch (error) {
-      setMessageStatus(error.message);
+      setMessageStatus(t(error.i18nKey || 'messageErrorSend').replace('{max}', error.max));
     } finally {
       setSendingMessage(false);
     }
@@ -61,19 +61,19 @@ export default function HomePage({
                 onClick={() => onNavigate('destinations')}
                 className="rounded-full bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md border border-white/20 transition flex items-center gap-1.5"
               >
-                <span>🤿</span> Selam & Pantai Atauro
+                <span>🤿</span> {t('heroPillAtauro')}
               </button>
               <button
                 onClick={() => onNavigate('destinations')}
                 className="rounded-full bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md border border-white/20 transition flex items-center gap-1.5"
               >
-                <span>⛰️</span> Gunung Ramelau
+                <span>⛰️</span> {t('heroPillRamelau')}
               </button>
               <button
                 onClick={onOpenMicroletGuide}
                 className="rounded-full bg-yellow-400/20 hover:bg-yellow-400/30 px-3 py-1.5 text-xs font-bold text-yellow-300 backdrop-blur-md border border-yellow-400/40 transition flex items-center gap-1.5"
               >
-                <span>🚐</span> Rute Microlet Dili
+                <span>🚐</span> {t('heroPillMicrolet')}
               </button>
             </div>
 

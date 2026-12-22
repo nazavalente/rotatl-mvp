@@ -82,7 +82,7 @@ export default function MapPage({ destinations, routes, terminals, source, selec
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_220px_190px]">
-            <SearchBox value={keyword} onChange={setKeyword} placeholder={t('mapSearch')} />
+            <SearchBox value={keyword} onChange={setKeyword} placeholder={t('mapSearch')} t={t} />
             <FilterSelect label={t('categoryFilter')} value={category} onChange={setCategory}>
               {categories.map((item) => (
                 <option key={item} value={item}>

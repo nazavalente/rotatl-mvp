@@ -25,7 +25,7 @@ export default function RoutesPage({ routes, terminals, t }) {
         </div>
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <SearchBox value={keyword} onChange={setKeyword} placeholder={t('routesSearch')} />
+            <SearchBox value={keyword} onChange={setKeyword} placeholder={t('routesSearch')} t={t} />
           </div>
           <label className="ml-2 flex shrink-0 items-center gap-2 text-sm">
             <input

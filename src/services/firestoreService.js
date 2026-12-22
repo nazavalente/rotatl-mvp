@@ -36,6 +36,11 @@ const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 export const MESSAGE_LIMITS = { name: 80, email: 120, message: 2000 };
 const TIMEOUT_ERROR_CODE = 'timeout';
 
+// Carries an i18n key so the form can show the message in the visitor's language.
+function messageError(i18nKey, { max, cause } = {}) {
+  return Object.assign(new Error(i18nKey, { cause }), { i18nKey, max });
+}
+
 // No orderBy('name') here: Firestore silently drops documents that lack the
 // ordered field (e.g. a verification-only doc), and mergeById() below doesn't
 // preserve query order anyway. Sort in memory instead.
@@ -216,23 +221,23 @@ export async function sendTouristMessage(message) {
   // Same limits as isValidTouristMessage() in firestore.rules, so the rules
   // never reject a message the form accepted.
   if (!name) {
-    throw new Error('Please enter your name.');
+    throw messageError('messageErrorNameMissing');
   }
 
   if (name.length > MESSAGE_LIMITS.name) {
-    throw new Error(`Please keep your name under ${MESSAGE_LIMITS.name} characters.`);
+    throw messageError('messageErrorNameLong', { max: MESSAGE_LIMITS.name });
   }
 
   if (email.length < 5 || email.length > MESSAGE_LIMITS.email || !EMAIL_PATTERN.test(email)) {
-    throw new Error('Please enter a valid email address.');
+    throw messageError('messageErrorEmail');
   }
 
   if (text.length < 10) {
-    throw new Error('Please write a question with at least 10 characters.');
+    throw messageError('messageErrorShort');
   }
 
   if (text.length > MESSAGE_LIMITS.message) {
-    throw new Error(`Please keep your question under ${MESSAGE_LIMITS.message} characters.`);
+    throw messageError('messageErrorLong', { max: MESSAGE_LIMITS.message });
   }
 
   const write = addDoc(collection(db, 'messages'), {
@@ -255,7 +260,7 @@ export async function sendTouristMessage(message) {
     if (error?.code === TIMEOUT_ERROR_CODE) {
       return { queued: true };
     }
-    throw new Error('Could not send your message. Check your internet connection and try again.', { cause: error });
+    throw messageError('messageErrorSend', { cause: error });
   }
 }
 

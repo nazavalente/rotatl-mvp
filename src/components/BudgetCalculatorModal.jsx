@@ -48,7 +48,7 @@ export default function BudgetCalculatorModal({ isOpen, onClose, t }) {
           <button
             onClick={onClose}
             className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
-            aria-label="Close"
+            aria-label={t('close')}
           >
             <X size={20} />
           </button>

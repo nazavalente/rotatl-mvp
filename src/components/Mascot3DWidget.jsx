@@ -168,7 +168,7 @@ function speakTip(text, language, setIsSpeaking) {
   }
 }
 
-export default function Mascot3DWidget({ language = 'en', onOpenMicroletGuide }) {
+export default function Mascot3DWidget({ language = 'en', onOpenMicroletGuide, t }) {
   const mountRef = useRef(null);
   const audioCtxRef = useRef(null);
   const [currentTipIndex, setCurrentTipIndex] = useState(0);
@@ -733,11 +733,11 @@ export default function Mascot3DWidget({ language = 'en', onOpenMicroletGuide })
                   <span className="font-black text-slate-900 text-sm">Lafaek</span>
                   {isSpeaking ? (
                     <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-300 animate-pulse flex items-center gap-1">
-                      <Volume1 className="h-3 w-3" /> Berbicara...
+                      <Volume1 className="h-3 w-3" /> {t('mascotSpeaking')}
                     </span>
                   ) : (
                     <span className="text-[10px] font-extrabold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200/60">
-                      Official Mascot
+                      {t('mascotBadge')}
                     </span>
                   )}
                 </div>
@@ -747,8 +747,8 @@ export default function Mascot3DWidget({ language = 'en', onOpenMicroletGuide })
               type="button"
               onClick={() => setShowSpeechBubble(false)}
               className="text-slate-400 hover:text-slate-600 text-xs p-1 rounded-full hover:bg-slate-100"
-              title="Sembunyikan Pesan"
-              aria-label="Sembunyikan Pesan"
+              title={t('mascotHideTip')}
+              aria-label={t('mascotHideTip')}
             >
               ✕
             </button>
@@ -760,31 +760,31 @@ export default function Mascot3DWidget({ language = 'en', onOpenMicroletGuide })
           </p>
 
           {/* Action buttons */}
-          <div className="mt-3 flex items-center justify-between gap-1.5 pt-2.5 border-t border-slate-100">
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-slate-100">
             <button
               onClick={handleNextTip}
-              className="flex items-center gap-1 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-xl transition"
+              className="flex items-center gap-1 whitespace-nowrap text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-xl transition"
             >
               <Sparkles className="h-3 w-3 text-blue-600" />
-              Tip Lainnya
+              {t('mascotNextTip')}
             </button>
 
             <button
               onClick={toggleInspectMap}
-              className="flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 rounded-xl border border-amber-200/60 transition"
-              title="Lihat Peta Lafaek"
+              className="flex items-center gap-1 whitespace-nowrap text-[11px] font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 rounded-xl border border-amber-200/60 transition"
+              title={t('mascotMapTitle')}
             >
               <Map className="h-3 w-3 text-amber-600" />
-              Peta Lafaek
+              {t('mascotMap')}
             </button>
 
             {onOpenMicroletGuide && (
               <button
                 onClick={onOpenMicroletGuide}
-                className="flex items-center gap-1 text-[11px] font-bold text-white bg-blue-600 hover:bg-blue-700 px-2.5 py-1.5 rounded-xl shadow-sm transition"
+                className="flex items-center gap-1 whitespace-nowrap text-[11px] font-bold text-white bg-blue-600 hover:bg-blue-700 px-2.5 py-1.5 rounded-xl shadow-sm transition"
               >
                 <Compass className="h-3 w-3" />
-                Angkot
+                {t('navMicroletsShort')}
               </button>
             )}
           </div>
@@ -806,7 +806,7 @@ export default function Mascot3DWidget({ language = 'en', onOpenMicroletGuide })
             ref={mountRef}
             role="button"
             tabIndex={0}
-            aria-label="Lafaek, maskot RotaTL. Tekan untuk melihatnya melompat & mendengar tip perjalanan."
+            aria-label={t('mascotAriaLabel')}
             onKeyDown={(event) => {
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
@@ -814,7 +814,7 @@ export default function Mascot3DWidget({ language = 'en', onOpenMicroletGuide })
               }
             }}
             className="w-44 h-48 cursor-pointer filter drop-shadow-2xl transition-transform duration-300 hover:scale-105 active:scale-95 outline-none focus-visible:ring-4 focus-visible:ring-blue-400/60 rounded-2xl"
-            title="Klik Lafaek untuk melihatnya melompat & berbicara!"
+            title={t('mascotClickTitle')}
           />
 
           {/* Floating action buttons bar */}
@@ -826,7 +826,7 @@ export default function Mascot3DWidget({ language = 'en', onOpenMicroletGuide })
                   ? 'bg-blue-600 text-white border-blue-500'
                   : 'bg-white/90 text-slate-400 border-slate-200/80 hover:text-slate-600'
               }`}
-              title={soundEnabled ? 'Matikan Suara & Suara Bicara' : 'Aktifkan Suara & Suara Bicara'}
+              title={t(soundEnabled ? 'mascotSoundOff' : 'mascotSoundOn')}
             >
               {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
             </button>
@@ -834,7 +834,7 @@ export default function Mascot3DWidget({ language = 'en', onOpenMicroletGuide })
             <button
               onClick={() => setShowSpeechBubble(!showSpeechBubble)}
               className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-md border border-slate-200/80 hover:bg-blue-50 hover:text-blue-600 transition"
-              title="Tampilkan / Sembunyikan Tips"
+              title={t('mascotToggleTips')}
             >
               <MessageCircle className="h-3.5 w-3.5" />
             </button>
@@ -845,7 +845,7 @@ export default function Mascot3DWidget({ language = 'en', onOpenMicroletGuide })
                 if ('speechSynthesis' in window) window.speechSynthesis.cancel();
               }}
               className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-md border border-slate-200/80 hover:bg-blue-50 hover:text-blue-600 transition"
-              title="Kecilkan Maskot"
+              title={t('mascotMinimize')}
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </button>

@@ -71,6 +71,8 @@ export default function App() {
 
   useEffect(() => {
     storeLanguage(language);
+    // Screen readers and browser translation rely on the page language.
+    document.documentElement.lang = language;
   }, [language]);
 
   const [swRegistration, setSwRegistration] = useState(null);
@@ -230,7 +232,7 @@ export default function App() {
       {swRegistration && (
         <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
           <div className="rounded-2xl bg-primary/95 px-4 py-3 text-sm font-semibold text-white shadow-lg">
-            New version available — <button className="underline" onClick={applyServiceWorkerUpdate}>Reload</button>
+            {t('updateAvailable')} — <button className="underline" onClick={applyServiceWorkerUpdate}>{t('updateReload')}</button>
           </div>
         </div>
       )}
